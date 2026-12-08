@@ -1,0 +1,4 @@
+# ARCHIVED LEGACY DOCUMENTS (OCTOBER–NOVEMBER 2026)
+
+> **DO NOT USE THESE FILES FOR ACTIVE IMPLEMENTATION OR CLAIMS.**
+> Preserved strictly for audit provenance. Use only `docs/01_PRD.md`, `docs/02_ARCHITECTURE_AND_CONTRACT.md`, `docs/03_ROADMAP.md`, and `docs/04_TODO.md`.
