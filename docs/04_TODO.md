@@ -1,8 +1,10 @@
-# 04 — QALA Strict To-Do List (Colleague 1)
+# 04 — QALA Strict To-Do List (Colleague 1 · Re-Baselined S2)
 
-- [ ] **`TODO-2.1a`** Fix C99 Tau-3 boundary to `>= 50000.0`, add keyed `HMAC-SHA256` + `prev_sha256` chaining to `qala-audit.jsonl`, and activate Linux Landlock/`prctl` on Linux builds.
-- [ ] **`TODO-2.1b`** Build SQLite → pure C99/`.wasm` codegen for Mirsal II HS tariffs (incl. Ch.30/90 0% exemptions), UAE Corporate Tax (9% > 375k), and MoHRE Nafis (10% 2026 quota).
-- [ ] **`TODO-2.1c`** Implement deterministic **UAE MoF `PINT-AE` (UBL 2.1 XML) e-Invoice pre-validator** cross-reconciled against Mirsal II CIF declarations (positioned as preparation & pre-validation before ASP submission).
-- [ ] **`TODO-2.2a`** Implement real callable tools in `src/mesh/procurement.rs` (RFQ scoring + PO generation) and `src/mesh/operations.rs` (commercial DEWA/SLA check).
-- [ ] **`TODO-2.2b`** Upgrade `src/mesh/director.rs` to live sequential/DAG execution (`Trade -> Legal -> Finance Tau-3 -> Ops -> Audit`) and expose `qala serve --port 18092` (prod `8092`) + `--json` CLI + `/.well-known/agent-card.json`.
-- [ ] **`TODO-2.2c`** Pass `cargo test`, `docker run gcc:13 make clean && make test`, and submit PR for Lead + Hermes adversarial audit.
+**Rule:** Execute test-first via PRs per [`05_SPRINT_BRIEF.md`](05_SPRINT_BRIEF.md). Never mark `[x]` without recorded test proof.
+
+- [ ] **`TODO-2.0a` (P0 · Gate G1, 3 Jan)** Remove `--token` self-registration bypass in `src/main.rs:607-619`; issue single-use HMAC-signed approval slots only via explicit `qala approve` step; test random/reused/expired tokens fail closed.
+- [ ] **`TODO-2.0b` (P0 · Gate G1, 3 Jan)** Fix Tau-3 `>= 50000.0` AED circuit breaker in `src/mesh/director.rs:210-258` so customs clearance evaluates **total transaction exposure** (CIF + duty + VAT) rather than only the 10.25% duty; add keyed `HMAC-SHA256` + `prev_sha256` hash chain to `qala-audit.jsonl` and Linux Landlock/`prctl`.
+- [ ] **`TODO-2.1a` (Gate G2, 10 Jan)** Expose `qala serve --host 127.0.0.1 --port 18092` (prod `8092`) + `--json` CLI + `/.well-known/agent-card.json` implementing Contract `v1.1` and mandatory **Quote-Then-Compute** (`tests/qtc_conformance`).
+- [ ] **`TODO-2.1b` (Gate G3, 18 Jan)** Implement **Two-Brain CaMeL Prompt-Injection Shield** (Quarantined Document Reader with zero tool permissions vs. Trusted Planner + capability-bound tokens locked to `{action, beneficiary_iban, exact_amount_aed, expiry}`).
+- [ ] **`TODO-2.1c` (Gate G3, 18 Jan)** Implement deterministic **UAE MoF `PINT-AE` (Peppol UBL 2.1 XML) e-Invoice pre-validator** (scheme `0235`, 10-digit TIN, VAT arithmetic) cross-reconciled against Mirsal II CIF & 3-way PO match, plus SQLite → pure C99/`.wasm` tariff/tax codegen.
+- [ ] **`TODO-2.2` (Gate G4, 24 Jan)** Run 30-case Qala evaluation suite (10 clearance, 10 `PINT-AE`, 10 invoice prompt-injection attacks) on UM790 Pro with raw logs; pass `cargo test` & Linux `gcc:13 make test` for Lead review.
